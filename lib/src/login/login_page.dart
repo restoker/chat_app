@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:get/route_manager.dart';
 
 class LoginPage extends StatelessWidget {
   LoginPage({super.key});
@@ -28,14 +29,22 @@ class LoginPage extends StatelessWidget {
                 child: Column(
                   children: [
                     SizedBox(height: constraints.maxHeight * 0.1),
-                    Image.network(
-                      "https://i.postimg.cc/nz0YBQcH/Logo-light.png",
-                      height: 100,
+                    Card(
+                      elevation: 0,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.all(Radius.circular(50)),
+                      ),
+                      clipBehavior: Clip.antiAlias,
+                      child: Image.network(
+                        "https://cdn.cosmos.so/d14d1d67-a714-45af-8e35-d80a71bea535?format=jpeg",
+                        height: 100,
+                        fit: BoxFit.cover,
+                      ),
                     ),
                     SizedBox(height: constraints.maxHeight * 0.1),
                     Text(
-                      "Sign In",
-                      style: Theme.of(context).textTheme.headlineSmall!
+                      "Sign In!",
+                      style: Theme.of(context).textTheme.headlineLarge!
                           .copyWith(fontWeight: FontWeight.bold),
                     ),
                     SizedBox(height: constraints.maxHeight * 0.05),
@@ -110,7 +119,7 @@ class LoginPage extends StatelessWidget {
                                 "Sign in",
                                 style: TextStyle(
                                   fontWeight: FontWeight.bold,
-                                  fontSize: 18,
+                                  fontSize: 20,
                                 ),
                               ),
                             ),
@@ -127,7 +136,7 @@ class LoginPage extends StatelessWidget {
                               ),
                             ),
                             TextButton(
-                              onPressed: () {},
+                              onPressed: () => Get.toNamed('/register'),
                               child: Text.rich(
                                 const TextSpan(
                                   text: "Don’t have an account? ",
