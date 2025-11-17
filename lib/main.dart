@@ -10,7 +10,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetMaterialApp(
-      title: 'Material App',
+      title: 'Chat App',
       theme: ThemeData(useMaterial3: true, colorSchemeSeed: Colors.lime),
       initialRoute: '/',
       getPages: [

@@ -28,6 +28,8 @@ class LoginPage extends StatelessWidget {
           child: LayoutBuilder(
             builder: (context, constraints) {
               return SingleChildScrollView(
+                keyboardDismissBehavior:
+                    ScrollViewKeyboardDismissBehavior.onDrag,
                 padding: const EdgeInsets.symmetric(horizontal: 16.0),
                 child: Column(
                   children: [
@@ -57,8 +59,8 @@ class LoginPage extends StatelessWidget {
                         child: Column(
                           children: [
                             TextFormField(
-                              onTapOutside: (event) =>
-                                  FocusScope.of(context).unfocus(),
+                              // onTapOutside: (event) =>
+                              //     FocusScope.of(context).unfocus(),
                               decoration: const InputDecoration(
                                 hintText: 'Email',
                                 filled: true,
@@ -84,8 +86,8 @@ class LoginPage extends StatelessWidget {
                               ),
                               child: Obx(
                                 () => TextFormField(
-                                  onTapOutside: (event) =>
-                                      FocusScope.of(context).unfocus(),
+                                  // onTapOutside: (event) =>
+                                  //     FocusScope.of(context).unfocus(),
                                   obscureText:
                                       controller.isPasswordVisible.value,
                                   decoration: InputDecoration(
