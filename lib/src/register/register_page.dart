@@ -64,7 +64,7 @@ class RegisterPage extends StatelessWidget {
                 // Already have account
                 Center(
                   child: TextButton(
-                    onPressed: () => Get.offAndToNamed('/login'),
+                    onPressed: () => Get.offAndToNamed('/'),
                     child: Text.rich(
                       const TextSpan(
                         text: "Already have an account? ",

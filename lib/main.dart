@@ -10,7 +10,7 @@ class MyApp extends StatelessWidget {
     return GetMaterialApp(
       title: 'Material App',
       theme: ThemeData(useMaterial3: true, colorSchemeSeed: Colors.lime),
-      initialRoute: 'login',
+      initialRoute: '/',
       getPages: [
         GetPage(name: '/', page: () => LoginPage()),
         GetPage(name: '/register', page: () => RegisterPage()),
