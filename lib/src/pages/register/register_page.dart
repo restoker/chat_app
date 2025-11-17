@@ -1,6 +1,5 @@
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
+// import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:get/route_manager.dart';
 
@@ -252,7 +251,7 @@ class _SignUpFormState extends State<_SignUpForm> {
               // Save it
             },
           ),
-          const SizedBox(height: 16),
+          Gap(16),
           // Email Field
           TextFormField(
             onTapOutside: (event) => FocusScope.of(context).unfocus(),
@@ -274,6 +273,26 @@ class _SignUpFormState extends State<_SignUpForm> {
             onSaved: (value) {
               // Save it
             },
+          ),
+          const SizedBox(height: 16),
+          TextFormField(
+            onTapOutside: (event) => FocusScope.of(context).unfocus(),
+            textInputAction: TextInputAction.next,
+            decoration: const InputDecoration(
+              hintText: 'Phone',
+              filled: true,
+              fillColor: Color(0xFFF5FCF9),
+              contentPadding: EdgeInsets.symmetric(
+                horizontal: 16.0 * 1.5,
+                vertical: 16.0,
+              ),
+              border: OutlineInputBorder(
+                borderSide: BorderSide(color: Color(0xFFF3F2F2)),
+                borderRadius: BorderRadius.all(Radius.circular(50)),
+              ),
+            ),
+            keyboardType: TextInputType.phone,
+            onChanged: (value) {},
           ),
           const SizedBox(height: 16),
 
@@ -308,8 +327,7 @@ class _SignUpFormState extends State<_SignUpForm> {
               ),
             ),
           ),
-          const SizedBox(height: 16),
-
+          Gap(16),
           // Confirm Password Field
           TextFormField(
             onTapOutside: (event) => FocusScope.of(context).unfocus(),

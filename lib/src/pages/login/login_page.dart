@@ -1,9 +1,12 @@
+import 'package:chat_app/src/pages/login/login_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
-import 'package:get/route_manager.dart';
+import 'package:get/get.dart';
 
 class LoginPage extends StatelessWidget {
   LoginPage({super.key});
+
+  final LoginController controller = LoginController();
 
   final _formKey = GlobalKey<FormState>();
 
@@ -54,6 +57,8 @@ class LoginPage extends StatelessWidget {
                         child: Column(
                           children: [
                             TextFormField(
+                              onTapOutside: (event) =>
+                                  FocusScope.of(context).unfocus(),
                               decoration: const InputDecoration(
                                 hintText: 'Email',
                                 filled: true,
@@ -69,35 +74,47 @@ class LoginPage extends StatelessWidget {
                                   ),
                                 ),
                               ),
-                              keyboardType: TextInputType.phone,
-                              onSaved: (phone) {
-                                // Save it
-                              },
+                              keyboardType: TextInputType.emailAddress,
+                              textInputAction: TextInputAction.next,
+                              controller: controller.emailController,
                             ),
                             Padding(
                               padding: const EdgeInsets.symmetric(
                                 vertical: 16.0,
                               ),
-                              child: TextFormField(
-                                obscureText: true,
-                                decoration: const InputDecoration(
-                                  hintText: 'Password',
-                                  filled: true,
-                                  fillColor: Color(0xFFF5FCF9),
-                                  contentPadding: EdgeInsets.symmetric(
-                                    horizontal: 16.0 * 1.5,
-                                    vertical: 16.0,
-                                  ),
-                                  border: OutlineInputBorder(
-                                    borderSide: BorderSide.none,
-                                    borderRadius: BorderRadius.all(
-                                      Radius.circular(50),
+                              child: Obx(
+                                () => TextFormField(
+                                  onTapOutside: (event) =>
+                                      FocusScope.of(context).unfocus(),
+                                  obscureText:
+                                      controller.isPasswordVisible.value,
+                                  decoration: InputDecoration(
+                                    suffixIcon:
+                                        controller.isPasswordVisible.value
+                                        ? GestureDetector(
+                                            onTap: controller.togglePassword,
+                                            child: Icon(Icons.visibility),
+                                          )
+                                        : GestureDetector(
+                                            onTap: controller.togglePassword,
+                                            child: Icon(Icons.visibility_off),
+                                          ),
+                                    hintText: 'Password',
+                                    filled: true,
+                                    fillColor: Color(0xFFF5FCF9),
+                                    contentPadding: EdgeInsets.symmetric(
+                                      horizontal: 16.0 * 1.5,
+                                      vertical: 16.0,
+                                    ),
+                                    border: OutlineInputBorder(
+                                      borderSide: BorderSide.none,
+                                      borderRadius: BorderRadius.all(
+                                        Radius.circular(50),
+                                      ),
                                     ),
                                   ),
+                                  controller: controller.passwordController,
                                 ),
-                                onSaved: (passaword) {
-                                  // Save it
-                                },
                               ),
                             ),
                             Gap(20),
@@ -105,7 +122,19 @@ class LoginPage extends StatelessWidget {
                               onPressed: () {
                                 if (_formKey.currentState!.validate()) {
                                   _formKey.currentState!.save();
+                                  controller.login();
                                   // Navigate to the main screen
+                                } else {
+                                  Get.snackbar(
+                                    "Error",
+                                    "Please fill all the fields.",
+                                    colorText: Colors.red,
+                                    backgroundColor: Colors.white,
+                                    icon: const Icon(
+                                      Icons.error,
+                                      color: Colors.red,
+                                    ),
+                                  );
                                 }
                               },
                               style: ElevatedButton.styleFrom(
